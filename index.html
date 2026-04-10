@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자기소개</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a192f;
+      --light-navy: #112240;
+      --lightest-navy: #233554;
+      --slate: #8892b0;
+      --light-slate: #a8b2d1;
+      --white: #ccd6f6;
+      --bright: #e6f1ff;
+      --green: #64ffda;
+      --green-dim: rgba(100, 255, 218, 0.1);
+      --green-glow: rgba(100, 255, 218, 0.15);
+      --font-sans: "Inter", "Noto Sans KR", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", "Consolas", monospace;
+      --fz-xs: 12px;
+      --fz-sm: 14px;
+      --fz-md: 16px;
+      --fz-lg: 18px;
+      --fz-xl: 20px;
+      --fz-heading: clamp(40px, 8vw, 48px);
+      --space: 24px;
+      --nav-w: 104px;
+      --content-max: 600px;
+      --ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: var(--fz-md);
+      line-height: 1.65;
+      background-color: var(--navy);
+      color: var(--slate);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      padding: 12px 20px;
+      background: var(--green);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: var(--fz-sm);
+      transform: translateY(-120%);
+      transition: transform 0.2s var(--ease);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+      transition: color 0.2s var(--ease);
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--green);
+      text-decoration: underline;
+      text-decoration-color: var(--green);
+      text-underline-offset: 4px;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(0, var(--content-max)) minmax(80px, 1fr);
+      gap: 0 40px;
+    }
+
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 0 clamp(24px, 6vw, 48px);
+      }
+    }
+
+    /* —— Sidebar —— */
+    .sidebar {
+      grid-column: 1;
+      padding: 96px 0 80px;
+      padding-left: max(48px, calc((100vw - 1280px) / 2 + 48px));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: relative;
+        height: auto;
+        padding: 48px 0 32px;
+        padding-left: 0;
+        overflow: visible;
+      }
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: var(--fz-heading);
+      font-weight: 700;
+      color: var(--bright);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      max-width: 320px;
+      font-size: var(--fz-lg);
+      color: var(--slate);
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .sidebar-nav {
+      margin-top: 48px;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 0 4px 16px;
+      border-left: 2px solid var(--lightest-navy);
+      color: var(--slate);
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .sidebar-nav a .nav-num {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .sidebar-nav a:hover {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .sidebar-nav a.is-active {
+      color: var(--green);
+      border-left-color: var(--green);
+    }
+
+    .sidebar-nav a:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .mobile-nav-toggle {
+      display: none;
+      margin-top: 24px;
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      background: var(--light-navy);
+      border: 1px solid var(--lightest-navy);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .mobile-nav-toggle:hover {
+      background: var(--lightest-navy);
+      border-color: var(--green);
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-nav-toggle {
+        display: inline-flex;
+        align-self: flex-start;
+      }
+
+      .sidebar-nav {
+        margin-top: 16px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.4s var(--ease), opacity 0.25s;
+      }
+
+      .sidebar-nav.is-open {
+        max-height: 400px;
+        opacity: 1;
+      }
+    }
+
+    .social {
+      list-style: none;
+      margin: 48px 0 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    .social a {
+      display: flex;
+      color: var(--slate);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .social a:hover {
+      color: var(--green);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .social svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 1024px) {
+      .social {
+        margin-top: 32px;
+      }
+    }
+
+    /* —— Main —— */
+    .main {
+      grid-column: 2;
+      padding: 96px 0 128px;
+    }
+
+    @media (max-width: 1024px) {
+      .main {
+        grid-column: 1;
+        padding: 0 0 96px;
+      }
+    }
+
+    .section {
+      scroll-margin-top: 32px;
+      margin-bottom: 96px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      margin: 0 0 40px;
+      font-family: var(--font-mono);
+      font-size: var(--fz-xl);
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      max-width: 300px;
+      background: linear-gradient(90deg, var(--lightest-navy), transparent);
+    }
+
+    @media (max-width: 640px) {
+      .section-title {
+        white-space: normal;
+        flex-wrap: wrap;
+      }
+
+      .section-title::after {
+        display: none;
+      }
+    }
+
+    .section-title .title-num {
+      color: var(--green);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .prose p {
+      margin: 0 0 20px;
+      font-size: var(--fz-md);
+      line-height: 1.75;
+      color: var(--slate);
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--light-slate);
+      font-weight: 600;
+    }
+
+    /* Experience-style block (Brittany-style hover panel) */
+    .panel {
+      margin-bottom: 12px;
+      padding: 20px 20px 20px 20px;
+      margin-left: -20px;
+      margin-right: -20px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .panel:hover {
+      background: var(--light-navy);
+      border-color: rgba(100, 255, 218, 0.08);
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: var(--fz-lg);
+      font-weight: 600;
+      color: var(--light-slate);
+      letter-spacing: -0.02em;
+    }
+
+    .panel .prose p {
+      font-size: var(--fz-sm);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      font-weight: 500;
+      color: var(--green);
+      padding: 4px 10px;
+      background: var(--green-dim);
+      border-radius: 4px;
+      line-height: 1.4;
+    }
+
+    .tags.muted li {
+      color: var(--slate);
+      background: transparent;
+      border: 1px solid var(--lightest-navy);
+    }
+
+    .tags.muted li:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .site-footer {
+      grid-column: 2;
+      padding: 0 0 48px;
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      color: var(--slate);
+      text-align: left;
+    }
+
+    @media (max-width: 1024px) {
+      .site-footer {
+        grid-column: 1;
+      }
+    }
+
+    .site-footer a {
+      color: var(--slate);
+    }
+
+    .site-footer a:hover {
+      color: var(--green);
+    }
+
+    .to-top {
+      position: fixed;
+      right: clamp(16px, 4vw, 32px);
+      bottom: clamp(16px, 4vw, 32px);
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--lightest-navy);
+      background: var(--light-navy);
+      color: var(--green);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s, visibility 0.3s, transform 0.3s var(--ease), border-color 0.2s, background 0.2s;
+      z-index: 50;
+    }
+
+    .to-top.is-shown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .to-top:hover {
+      border-color: var(--green);
+      background: var(--green-glow);
+    }
+
+    .to-top:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="layout">
+    <header class="sidebar" aria-label="프로필 및 탐색">
+      <div class="sidebar-top">
+        <div>
+          <h1 class="brand-name">자기소개</h1>
+          <p class="brand-tagline">
+            근거 기반의 판단과 구조적 문제 해결. 현장·설비·유지보수 맥락에서 재발을 줄이는 데 집중합니다.
+          </p>
+        </div>
+        <button type="button" class="mobile-nav-toggle" id="navToggle" aria-expanded="false" aria-controls="sidebarNav">
+          MENU
+        </button>
+        <nav class="sidebar-nav" id="sidebarNav" aria-label="섹션 이동">
+          <ul>
+            <li>
+              <a href="#growth"><span class="nav-num">01.</span> 성장·성향</a>
+            </li>
+            <li>
+              <a href="#experience"><span class="nav-num">02.</span> 경험·역량</a>
+            </li>
+            <li>
+              <a href="#problem-solving"><span class="nav-num">03.</span> 문제 해결</a>
+            </li>
+            <li>
+              <a href="#values"><span class="nav-num">04.</span> 태도·가치</a>
+            </li>
+            <li>
+              <a href="#future"><span class="nav-num">05.</span> 향후 방향</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <ul class="social" aria-label="소셜 링크">
+        <li>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:you@example.com" aria-label="이메일">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 3v18h24V3H0zm21.518 2L12 12.713 2.482 5h19.036zM2 19V7.183l10 8.104 10-8.104V19H2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </header>
+
+    <main class="main" id="main">
+      <section class="section" id="growth" data-section>
+        <h2 class="section-title"><span class="title-num">01.</span> 성장 과정 및 성향</h2>
+        <div class="panel">
+          <div class="prose">
+            <p>
+              저는 문제를 단순히 해결하는 것보다, 원인을 정확히 파악하고 재발을 방지하는 과정에 더 큰 가치를 두는 성향을 가지고 있습니다. 이러한 태도는 일상과 업무 전반에 걸쳐 자연스럽게 형성되었으며, 어떤 상황에서도 감에 의존하기보다 근거를 기반으로 판단하려는 습관으로 이어졌습니다.
+            </p>
+            <p>
+              특히 반복되는 문제에 대해서는 단순 대응이 아닌 구조적인 원인을 찾고자 노력하며, 이를 통해 동일한 상황에서도 점진적으로 더 나은 결과를 만들어내는 데 집중하고 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" data-section>
+        <h2 class="section-title"><span class="title-num">02.</span> 경험 및 역량</h2>
+        <div class="panel">
+          <h3 class="panel-title">현장 중심 · 설비·유지보수</h3>
+          <div class="prose">
+            <p>
+              현장 중심의 업무를 수행하며 다양한 변수와 예외 상황을 경험해왔습니다. 설비 및 유지보수 업무 특성상 동일한 증상이라도 원인이 다른 경우가 많기 때문에, 항상 상황을 분해하고 핵심 원인을 도출하는 방식으로 접근해왔습니다.
+            </p>
+            <p>
+              또한 이론적인 이해를 바탕으로 실제 현장에서 적용 가능한 해결책을 찾는 데 집중하고 있으며, 이를 통해 단순 작업 수행을 넘어 효율성과 안정성을 동시에 확보하는 것을 목표로 하고 있습니다.
+            </p>
+            <p>
+              이 과정에서 축적된 경험은 복잡한 문제 상황에서도 우선순위를 설정하고, 체계적으로 해결하는 데 큰 도움이 되고 있습니다.
+            </p>
+          </div>
+          <ul class="tags muted" aria-label="역량 키워드">
+            <li>현장 대응</li>
+            <li>원인 분석</li>
+            <li>유지보수</li>
+            <li>우선순위</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="problem-solving" data-section>
+        <h2 class="section-title"><span class="title-num">03.</span> 문제 해결 방식</h2>
+        <div class="panel">
+          <h3 class="panel-title">프로세스</h3>
+          <div class="prose">
+            <p>
+              문제를 해결할 때 저는 ‘증상 확인 → 원인 가설 설정 → 검증 → 해결’의 과정을 일관되게 유지합니다. 이를 통해 단기적인 해결에 그치지 않고, 장기적으로 동일 문제가 반복되지 않도록 하는 데 초점을 맞추고 있습니다.
+            </p>
+            <p>
+              특히 현장에서 발생하는 다양한 상황에서는 빠른 대응도 중요하지만, 그보다 중요한 것은 정확한 판단이라고 생각합니다. 이에 따라 충분한 확인과 검증 과정을 거쳐 결론을 도출하려고 노력합니다.
+            </p>
+          </div>
+          <ul class="tags" aria-label="문제 해결 단계">
+            <li>증상 확인</li>
+            <li>원인 가설</li>
+            <li>검증</li>
+            <li>해결</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="values" data-section>
+        <h2 class="section-title"><span class="title-num">04.</span> 업무 태도 및 가치관</h2>
+        <div class="panel">
+          <div class="prose">
+            <p>
+              업무를 수행함에 있어 가장 중요하게 생각하는 것은 책임감과 일관성입니다. 맡은 일에 대해서는 끝까지 결과를 확인하며, 작은 부분이라도 놓치지 않도록 점검하는 습관을 유지하고 있습니다.
+            </p>
+            <p>
+              또한 타인과의 소통에서는 감정보다는 사실과 근거를 기반으로 접근하며, 신뢰를 형성하는 것이 장기적으로 가장 중요한 요소라고 판단하고 있습니다. 이러한 태도를 바탕으로 어떤 환경에서도 안정적인 협업이 가능하도록 노력하고 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="future" data-section>
+        <h2 class="section-title"><span class="title-num">05.</span> 향후 방향성</h2>
+        <div class="panel">
+          <div class="prose">
+            <p>
+              앞으로도 실무 중심의 경험을 지속적으로 축적하며, 단순한 작업 수행을 넘어 문제를 예방하고 개선할 수 있는 역량을 강화하고자 합니다. 변화하는 환경 속에서도 흔들리지 않는 기준을 유지하면서, 점진적으로 더 나은 결과를 만들어내는 것이 목표입니다.
+            </p>
+            <p>
+              또한 새로운 기술과 방식에 대해 열린 자세로 학습하며, 기존 경험과 결합하여 실질적인 가치를 창출할 수 있는 방향으로 성장해 나가겠습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          <a href="https://brittanychiang.com" target="_blank" rel="noopener noreferrer">Brittany Chiang</a> 포트폴리오에서 영감을 받은 레이아웃 ·
+          <span id="year"></span>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" aria-label="맨 위로">↑</button>
+
+  <script>
+    (function () {
+      var nav = document.getElementById("sidebarNav");
+      var toggle = document.getElementById("navToggle");
+      var links = nav.querySelectorAll('a[href^="#"]');
+      var sections = document.querySelectorAll("[data-section]");
+      var toTop = document.getElementById("toTop");
+      var yearEl = document.getElementById("year");
+      var mq = window.matchMedia("(max-width: 1024px)");
+
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      function setNavOpen(open) {
+        if (!mq.matches) return;
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.textContent = open ? "CLOSE" : "MENU";
+      }
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          setNavOpen(!nav.classList.contains("is-open"));
+        });
+      }
+
+      mq.addEventListener("change", function () {
+        if (!mq.matches) {
+          nav.classList.remove("is-open");
+          if (toggle) {
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.textContent = "MENU";
+          }
+        }
+      });
+
+      links.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setNavOpen(false);
+        });
+      });
+
+      function getActiveId() {
+        var fromTop = 120;
+        var id = sections.length ? sections[0].id : "";
+        sections.forEach(function (sec) {
+          if (sec.getBoundingClientRect().top <= fromTop) {
+            id = sec.id;
+          }
+        });
+        return id;
+      }
+
+      function updateActiveNav() {
+        var active = getActiveId();
+        links.forEach(function (a) {
+          var href = a.getAttribute("href");
+          var target = href && href.slice(1);
+          a.classList.toggle("is-active", target === active);
+        });
+      }
+
+      var revealEls = document.querySelectorAll(".section");
+      if ("IntersectionObserver" in window) {
+        var reveal = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+              }
+            });
+          },
+          { root: null, rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
+        );
+        revealEls.forEach(function (el) {
+          reveal.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      function onScroll() {
+        updateActiveNav();
+        if (toTop) {
+          toTop.classList.toggle("is-shown", window.scrollY > 480);
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      if (toTop) {
+        toTop.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
